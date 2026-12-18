@@ -15,7 +15,7 @@ resource "aws_security_group" "this" {
     to_port     = 22
     protocol    = "tcp"
     # Restrict SSH to VPC CIDR in prod; open in dev/uat
-    cidr_blocks = var.environment == "prod" ? [var.vpc_cidr] : ["0.0.0.0/0"]
+    cidr_blocks = contains(["dev", "prod"], var.environment) ? [var.vpc_cidr] : ["0.0.0.0/0"]
   }
 
   egress {
